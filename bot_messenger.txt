@@ -1,0 +1,61 @@
+對話紀錄
+==========
+
+使用者：
+在 @game bot/blitzbot.ipynb 中新增一個code cell,完成底下的程式。
+basex、basey是左上角寶石中心點的位置，畫面中有8*8顆寶石。
+每顆寶石的間距指正在gap中。
+寫一個函式，接受一個row(用r表示)，一個column(用c表示)，回傳(r,c)所代表的寶石位置
+
+助理：
+我會新增一個獨立的 code cell，依照現有程式的 0 起算列欄索引，用 `gap` 計算並回傳寶石中心座標 `(x, y)`。
+
+已在 `game bot/blitzbot.ipynb` 新增 code cell，函式 `get_gem_position(r, c)` 會依照 `basex`、`basey` 和 `gap` 回傳寶石中心座標 `(x, y)`。`r`、`c` 從 0 起算；例如 `get_gem_position(0, 0)` 回傳左上角寶石的位置。
+
+使用者：
+在 @game bot/blitzbot.ipynb 中新增一個code cell,完成底下的函式。
+函式名稱為get_gem_color，接受一個r以及c，還有畫面截圖im.
+使用pyautogui取得(r,c)位置寶石的顏色並回傳
+
+助理：
+我會讓函式從傳入的截圖 `im` 取樣，而不是讀取即時螢幕；這樣回傳的顏色就對應到該張截圖。`im` 可由 `pyg.screenshot()` 取得。
+
+已在 `game bot/blitzbot.ipynb` 新增 `get_gem_color(r, c, im)` code cell。函式會依 `basex`、`basey`、`gap` 計算寶石中心座標，並從傳入的截圖取回 RGB 顏色。使用方式：`get_gem_color(0, 0, pyg.screenshot())`。
+
+使用者：
+在 @game bot/blitzbot.ipynb 中新增一個code cell,完成can_move_left函式。
+can_move_left接受一個r以及c還有im. 需求如下
+我正在寫一個 match 3 的 game bot.
+畫面中有8*8顆寶石。
+每顆寶石有4個方向可以移動。往上，下，左，右。
+請判斷(r,c)可否往左移動，若可以，回傳True，否則回傳False.
+im式螢幕截圖，可以取得寶石的中心點的color
+
+助理：
+我會以 `im` 讀取 8×8 棋盤，模擬 `(r,c)` 與左側寶石交換，再檢查交換後是否在這兩格附近形成新的三連線；最左欄沒有左鄰格，會回傳 `False`。
+
+已在 `game bot/blitzbot.ipynb` 新增 `can_move_left(r, c, im)`。函式會模擬與左側寶石交換，並檢查交換位置附近是否形成新的三連線；`c` 為最左欄或座標超出棋盤時回傳 `False`。列、欄索引從 0 起算。
+
+使用者：
+依照can_move_left的規格幫我完成can_move_right、can_move_up、can_move_down
+
+助理：
+我會沿用 `can_move_left` 的判斷方式：先以截圖建立棋盤顏色，再模擬交換，確認交換後在被移動的兩格附近形成新的三連線。三個方向會共用同一個交換判斷 helper。
+
+已在 `game bot/blitzbot.ipynb` 新增 code cell，完成 `can_move_right`、`can_move_up`、`can_move_down`。三個函式共用交換判斷 helper，會模擬移動並檢查是否形成新的三連線；超出棋盤邊界時回傳 `False`。索引沿用現有函式，從 0 起算。
+
+使用者：
+在 @game bot/blitzbot.ipynb 中新增一個code cell,完成底下的函式。
+先存下目前時間。
+進入無窮迴圈。
+對於畫面中的每顆寶石(r,c)，判斷是否can_move_left、can_move_right、can_move_up、can_move_down，若其中一個可以，就將寶石(r,c)移到相應方向。
+再截圖
+若超過一分鐘，跳出無窮迴圈。
+
+助理：
+我會新增一個執行 cell：以 `time.time()` 計時 60 秒，每次只執行第一個可行的交換，拖曳寶石後重新截圖並重新判斷，避免沿用交換前的盤面資料。
+
+已在 `game bot/blitzbot.ipynb` 新增執行 cell：記錄開始時間後持續掃描棋盤，找到可行方向就拖曳寶石交換並重新截圖，再重新判斷；執行超過 60 秒便結束。
+
+使用者：
+請將我目前為止和妳溝通的訊息都存成一個bot_messenger.txt
